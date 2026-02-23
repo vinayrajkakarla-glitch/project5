@@ -1,0 +1,60 @@
+:root{
+  --bg-start: #f7fbff;
+  --bg-mid:   #eef6ff;
+  --bg-end:   #f3f7fa;
+  --surface: rgba(255,255,255,0.9);
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --soft-border: rgba(15,23,42,0.06);
+}
+
+#root{max-width:1100px;margin:0 auto;padding:2rem}
+/* Layered background for depth */
+body{
+  background-color: var(--bg-start);
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(37,99,235,0.03) 0%, transparent 15%),
+    radial-gradient(circle at 90% 80%, rgba(99,102,241,0.02) 0%, transparent 18%),
+    linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+.app{display:flex;flex-direction:column;gap:18px;align-items:center}
+
+/* Profile card (Instagram-like, minimal) */
+.profile{display:flex;align-items:center;gap:20px;width:100%;background:var(--surface);backdrop-filter:blur(6px);border-radius:12px;padding:18px;border:1px solid var(--soft-border);box-shadow:0 6px 22px rgba(2,6,23,0.05)}
+
+.profile img{width:120px;height:120px;object-fit:cover;border-radius:50%;flex:0 0 120px;box-shadow:0 8px 24px rgba(2,6,23,0.08);border:2px solid rgba(255,255,255,0.6)}
+
+.profile .info{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.profile .name{font-size:1.15rem;font-weight:700;color:var(--text)}
+.profile .role{font-size:0.95rem;color:var(--muted);font-weight:600}
+.profile .bio{font-size:0.9rem;color:var(--muted);margin-top:4px}
+
+.profile .info .actions{display:flex;gap:10px;margin-top:8px}
+.profile .follow{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+.profile .message{background:transparent;color:var(--text);border:1px solid var(--soft-border);padding:8px 14px;border-radius:8px;cursor:pointer}
+
+/* Stats row */
+.status{display:flex;gap:28px;justify-content:center;width:100%;margin-top:6px}
+.status .info{display:flex;flex-direction:column;align-items:center}
+.status .value{font-weight:700;font-size:1.05rem}
+.status .label{font-size:0.78rem;color:var(--muted);letter-spacing:0.06em}
+
+/* Small screens: stack profile */
+@media (max-width:640px){
+  .profile{flex-direction:column;align-items:center;text-align:center}
+  .profile .info{align-items:center}
+  .profile img{width:110px;height:110px}
+  .status{gap:18px}
+}
+
+/* Focus / accessibility */
+.profile .follow:focus,.profile .message:focus{outline:3px solid rgba(37,99,235,0.12);outline-offset:2px}
+
+/* Slight utility */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
